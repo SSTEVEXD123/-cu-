@@ -1,60 +1,71 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>™𝐸cu Music</title>
-
-<link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetroBeat</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <header class="topbar">
+    <h1>MetroBeat</h1>
+    <p>Tu música, tus listas, sin depender de una sola plataforma.</p>
+  </header>
 
-<header>™𝐸cu Music</header>
+  <main>
+    <section id="explore" class="view">
+      <div class="search-box">
+        <input id="query" type="search" placeholder="Busca canciones o artistas" autocomplete="off">
+        <button id="searchBtn">Buscar</button>
+      </div>
+      <p id="searchHint" class="hint">Prueba: Daft Punk, Rosalía, Dua Lipa, Arctic Monkeys...</p>
+      <div id="results" class="list"></div>
+    </section>
 
-<section id="search" class="view">
-  <input id="query" placeholder="Buscar música">
-  <button onclick="searchJamendo()">Buscar</button>
-  <div id="results"></div>
-</section>
+    <section id="library" class="view hidden">
+      <h2>Favoritos</h2>
+      <div id="likes" class="list"></div>
 
-<section id="list" class="view hidden">
-  <h3> Me gusta</h3>
-  <div id="likes"></div>
+      <h2>Archivos locales</h2>
+      <label class="upload">
+        Subir MP3
+        <input id="localInput" type="file" accept="audio/mpeg,audio/mp3" multiple>
+      </label>
+      <div id="localSongs" class="list"></div>
+    </section>
 
-  <h3>🎧 Tus MP3</h3>
-  <label class="upload">
-    Subir MP3
-    <input type="file" accept="audio/mpeg" onchange="uploadMP3(event)">
-  </label>
-  <div id="localSongs"></div>
-</section>
+    <section id="about" class="view hidden">
+      <h2>Sobre la app</h2>
+      <p>
+        MetroBeat está inspirada en apps de listas musicales modernas, pero su código y diseño son 100% nuevos.
+      </p>
+      <ul>
+        <li>Búsqueda por catálogo público (iTunes API).</li>
+        <li>Favoritos guardados en tu navegador.</li>
+        <li>Reproductor mini siempre visible al reproducir.</li>
+        <li>Importación de MP3 locales para escucharlos al instante.</li>
+      </ul>
+    </section>
+  </main>
 
-<section id="download" class="view hidden">
-  <p>Descargar música desde YouTube:</p>
-  <a href="https://v1.y2mate.nu/" target="_blank" class="download-btn">
-    Ir a descargar
-  </a>
-</section>
+  <nav class="tabbar">
+    <button data-view="explore" class="tab active">Explorar</button>
+    <button data-view="library" class="tab">Biblioteca</button>
+    <button data-view="about" class="tab">Info</button>
+  </nav>
 
-<nav>
-  <button onclick="showView('search')"> Buscar</button>
-  <button onclick="showView('list')">Listas</button>
-  <button onclick="showView('download')">Descargar</button>
-</nav>
+  <section id="miniPlayer" class="mini-player hidden-player">
+    <img id="cover" src="" alt="Portada actual">
+    <div class="track-info">
+      <strong id="title">Nada en reproducción</strong>
+      <small id="artist">Selecciona una canción</small>
+    </div>
+    <button id="playPause">⏯</button>
+  </section>
 
-<audio id="audio"></audio>
+  <audio id="audio"></audio>
 
-<div id="miniPlayer">
-  <img id="cover">
-  <div class="info">
-    <div id="title"></div>
-    <div id="artist"></div>
-  </div>
-  <button onclick="togglePlay()">⏯</button>
-</div>
-
-<script src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,12 +1,11 @@
 {
-  "name": "™𝐸cu Music",
-  "short_name": "™𝐸cu",
+  "name": "MetroBeat",
+  "short_name": "MetroBeat",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#1db954",
+  "background_color": "#0f1014",
+  "theme_color": "#4ae3b5",
   "orientation": "portrait",
-
   "icons": [
     {
       "src": "icon-192.webp",
@@ -17,11 +16,6 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
-    },
-    {
-      "src": "icon-192.webp",
-      "sizes": "192x192",
-      "type": "image/webp"
     },
     {
       "src": "icon-512.webp",
